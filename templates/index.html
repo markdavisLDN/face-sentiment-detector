@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Sentiment Detector</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+
+  <!-- face-api.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+  <!-- MediaPipe Hands + Camera Utils -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Header ──────────────────────────────── -->
+  <header class="header">
+    <h1>🎭 Face Sentiment Detector</h1>
+    <span class="mode-badge emotion-mode">😊 EMOTION MODE</span>
+  </header>
+
+  <!-- ── Main ────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Camera panel -->
+    <div class="camera-panel">
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div class="hand-badge" id="handBadge">🙋 Hand Raised</div>
+        <div class="voting-countdown" id="votingCd"></div>
+      </div>
+      <div class="face-info">
+        <div class="face-dot" id="faceDot"></div>
+        <span id="faceTxt">No face detected</span>
+      </div>
+    </div>
+
+    <!-- Display panel -->
+    <div class="display-panel">
+
+      <!-- Emotion mode -->
+      <div class="section" id="emotionSec">
+        <div class="emoji-wrap">
+          <span class="big-emoji" id="mainEmoji">😐</span>
+          <div class="emotion-name" id="emoName">NEUTRAL</div>
+        </div>
+        <div class="conf-bars" id="confBars">
+          <!-- built by JS -->
+        </div>
+      </div>
+
+      <!-- Voting mode -->
+      <div class="section hidden" id="votingSec">
+        <div class="vote-header">
+          <div class="vote-title">SHOW OF HANDS</div>
+          <div class="vote-sub">Raise 1 or 2 hands to vote</div>
+        </div>
+        <div class="hand-count-display">
+          <div class="hand-emoji" id="voteEmoji">🤚</div>
+          <div class="hand-number" id="voteCount">0</div>
+          <div class="hand-label" id="voteLabel">No hands raised</div>
+        </div>
+        <div class="hand-pips">
+          <div class="pip" id="pip1"></div>
+          <div class="pip" id="pip2"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Controls ────────────────────────────── -->
+  <div class="controls">
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">Emotion Overrides</div>
+      <div class="btn-row">
+        <button class="btn emo-btn" data-emotion="happy">😊 Happy</button>
+        <button class="btn emo-btn" data-emotion="sad">😢 Sad</button>
+        <button class="btn emo-btn" data-emotion="angry">😠 Angry</button>
+        <button class="btn emo-btn" data-emotion="surprised">😮 Surprised</button>
+        <button class="btn emo-btn" data-emotion="neutral">😐 Neutral</button>
+        <button class="btn emo-btn" data-emotion="fearful">😨 Fearful</button>
+        <button class="btn emo-btn" data-emotion="disgusted">🤢 Disgusted</button>
+        <button class="btn emo-btn clear active" data-emotion="clear">✕ Auto Detect</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">Mode Overrides</div>
+      <div class="btn-row">
+        <button class="btn mode-btn" data-mode="emotion"
+                onclick="setModeOverride('emotion')">😊 Emotion Mode</button>
+        <button class="btn mode-btn" data-mode="voting"
+                onclick="setModeOverride('voting')">🗳️ Voting Mode</button>
+        <button class="btn mode-btn active" data-mode="auto"
+                onclick="setModeOverride('auto')">⚡ Auto (Hand Raise)</button>
+        <button class="btn danger" onclick="switchMode('emotion')">✕ Exit Voting</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Status bar ───────────────────────────── -->
+  <footer class="status">
+    <span id="statusMsg">Initializing…</span>
+    <span id="handSt">Hand: —</span>
+    <span>FPS: <b id="fps">0</b></span>
+  </footer>
+
+</div>
+<script src="/static/js/main.js"></script>
+</body>
+</html>
